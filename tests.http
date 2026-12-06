@@ -1,0 +1,104 @@
+### Works in VS Code (REST Client extension). Adjust base URL if needed.
+### Start the server first:  php -S 127.0.0.1:8000   (from the student-api folder)
+
+### 1. Read all
+GET http://127.0.0.1:8000/api/students.php
+
+### 2. Read one (expect 200)
+GET http://127.0.0.1:8000/api/students.php?id=1
+
+### 3. Read one - not found (expect 404)
+GET http://127.0.0.1:8000/api/students.php?id=999
+
+### 4. Bad id (expect 400)
+GET http://127.0.0.1:8000/api/students.php?id=abc
+
+### 5. Create (expect 201)
+POST http://127.0.0.1:8000/api/students.php
+Content-Type: application/json
+
+{
+    "first_name": "Alyssa",
+    "middle_initial": "M",
+    "last_name": "Reyes",
+    "program": "BSIT",
+    "year_level": 1
+}
+
+### 6. Create - empty first_name (expect 422)
+POST http://127.0.0.1:8000/api/students.php
+Content-Type: application/json
+
+{
+    "first_name": "",
+    "middle_initial": "M",
+    "last_name": "Reyes",
+    "program": "BSIT",
+    "year_level": 1
+}
+
+### 7. Create - invalid program and year (expect 422)
+POST http://127.0.0.1:8000/api/students.php
+Content-Type: application/json
+
+{
+    "first_name": "Carlo",
+    "middle_initial": "P",
+    "last_name": "Mendoza",
+    "program": "BSBA",
+    "year_level": 5
+}
+
+### 8. Create - malformed JSON (expect 400)
+POST http://127.0.0.1:8000/api/students.php
+Content-Type: application/json
+
+{ "first_name": "Broken",
+
+### 9. Update (expect 200)
+PUT http://127.0.0.1:8000/api/students.php?id=1
+Content-Type: application/json
+
+{
+    "first_name": "Alyssa",
+    "middle_initial": "M",
+    "last_name": "Reyes",
+    "program": "BSCS",
+    "year_level": 2
+}
+
+### 10. Update - missing id (expect 404)
+PUT http://127.0.0.1:8000/api/students.php?id=999
+Content-Type: application/json
+
+{
+    "first_name": "Angelica",
+    "middle_initial": "R",
+    "last_name": "Garcia",
+    "program": "BSIT",
+    "year_level": 1
+}
+
+### 11. Delete (expect 200)
+DELETE http://127.0.0.1:8000/api/students.php?id=1
+
+### 12. Delete same id again (expect 404)
+DELETE http://127.0.0.1:8000/api/students.php?id=1
+
+### 13. Unsupported method (expect 405)
+PATCH http://127.0.0.1:8000/api/students.php?id=2
+
+### Exercise D - filter by program
+GET http://127.0.0.1:8000/api/students.php?program=BSIT
+
+### Exercise D - pagination
+GET http://127.0.0.1:8000/api/students.php?limit=5&offset=5
+
+### Exercise D - search first_name or last_name
+GET http://127.0.0.1:8000/api/students.php?q=san
+
+### Exercise D - combined filter + search + pagination
+GET http://127.0.0.1:8000/api/students.php?program=BSIS&q=a&limit=3&offset=0
+
+### Exercise D - invalid limit (expect 400)
+GET http://127.0.0.1:8000/api/students.php?limit=1000
